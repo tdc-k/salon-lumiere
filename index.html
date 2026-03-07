@@ -3,34 +3,100 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Salon Lumière（サロン ルミエール）は完全予約制のプライベート美容サロンです。ヘアカット・カラー・まつ毛エクステ・ヘッドスパなど、一人ひとりに寄り添う上質なケアをご提供します。">
+<meta name="keywords" content="美容サロン,プライベートサロン,完全予約制,ヘアカット,カラー,まつ毛エクステ,ヘッドスパ,Salon Lumière">
+<meta name="robots" content="index, follow">
+
+<!-- OGP -->
+<meta property="og:title" content="Salon Lumière | 完全予約制プライベートサロン">
+<meta property="og:description" content="一人ひとりに寄り添う上質なケアをお届けする、完全予約制のプライベート美容サロンです。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tdc-k.github.io/salon-lumiere/">
+<meta property="og:image" content="https://tdc-k.github.io/salon-lumiere/assets/images/ogp.jpg">
+<meta property="og:site_name" content="Salon Lumière">
+<meta property="og:locale" content="ja_JP">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Salon Lumière | 完全予約制プライベートサロン">
+<meta name="twitter:description" content="一人ひとりに寄り添う上質なケアをお届けする、完全予約制のプライベート美容サロンです。">
+<meta name="twitter:image" content="https://tdc-k.github.io/salon-lumiere/assets/images/ogp.jpg">
+
 <title>Salon Lumière | 完全予約制プライベートサロン</title>
+
+<!-- フォント：display=swapでFOIT防止、必要ウェイトのみ読み込み -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Noto+Serif+JP:wght@300;400;600&family=Zen+Kaku+Gothic+New:wght@300;400&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Noto+Serif+JP:wght@300;400&family=Zen+Kaku+Gothic+New:wght@300;400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Noto+Serif+JP:wght@300;400&family=Zen+Kaku+Gothic+New:wght@300;400&display=swap" media="print" onload="this.media='all'">
+<noscript>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Noto+Serif+JP:wght@300;400&family=Zen+Kaku+Gothic+New:wght@300;400&display=swap">
+</noscript>
+
 <style>
+/* ====================================================
+   CSS変数・リセット
+==================================================== */
 :root {
-  --rose: #c4a0a0;
-  --rose-light: #e8d5d5;
-  --rose-dark: #9a7070;
-  --beige: #f5f0eb;
-  --beige-dark: #ede5db;
-  --brown: #6b5a4e;
-  --white: #ffffff;
-  --black: #1a1a1a;
-  --gray: #888;
+  --rose:            #c4a0a0;
+  --rose-light:      #e8d5d5;
+  --rose-dark:       #9a7070;
+  --beige:           #f5f0eb;
+  --beige-dark:      #ede5db;
+  --brown:           #6b5a4e;
+  --white:           #ffffff;
+  --black:           #1a1a1a;
+  --gray:            #888888;
+  --transition-base: 0.3s ease;
+  --transition-slow: 0.5s ease;
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable; /* レイアウトシフト防止 */
+}
+
 body {
   font-family: 'Zen Kaku Gothic New', sans-serif;
   color: var(--black);
   background: var(--white);
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
-img { width: 100%; height: auto; display: block; }
-a { text-decoration: none; color: inherit; }
 
-/* ======= HEADER / NAV ======= */
+img { width: 100%; height: auto; display: block; }
+a   { text-decoration: none; color: inherit; }
+
+/* フォーカスリング（キーボード操作対応） */
+:focus-visible {
+  outline: 2px solid var(--rose-dark);
+  outline-offset: 3px;
+}
+
+/* ====================================================
+   スキップリンク
+==================================================== */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 8px;
+  background: var(--brown);
+  color: var(--white);
+  padding: 8px 16px;
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+  z-index: 9999;
+  border-radius: 0 0 4px 4px;
+  transition: top 0.2s;
+}
+.skip-link:focus { top: 0; }
+
+/* ====================================================
+   HEADER / NAV
+==================================================== */
 header {
   position: fixed;
   top: 0; left: 0; right: 0;
@@ -40,57 +106,61 @@ header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  transition: background 0.5s, box-shadow 0.5s;
+  transition: background var(--transition-slow), box-shadow var(--transition-slow);
+  will-change: background, box-shadow;
 }
 header.scrolled {
   background: rgba(255,255,255,0.97);
   box-shadow: 0 1px 20px rgba(100,80,70,0.08);
 }
+
 .logo {
   font-family: 'Cormorant Garamond', serif;
   font-size: 1.5rem;
   font-weight: 300;
   letter-spacing: 6px;
   color: var(--white);
-  transition: color 0.5s;
+  transition: color var(--transition-slow);
 }
 header.scrolled .logo { color: var(--brown); }
 
-.global-nav {
-  display: flex;
-  gap: 40px;
-  list-style: none;
-}
+.global-nav { display: flex; gap: 40px; list-style: none; }
 .global-nav a {
   font-size: 0.72rem;
-  font-weight: 400;
   letter-spacing: 3px;
   color: rgba(255,255,255,0.85);
-  transition: color 0.3s;
+  transition: color var(--transition-base);
+  padding: 8px 0; /* タッチターゲット確保 */
 }
 header.scrolled .global-nav a { color: var(--brown); }
 .global-nav a:hover { color: var(--rose); }
 
-/* Hamburger */
+/* ハンバーガーボタン */
 .hamburger {
   display: none;
   flex-direction: column;
   gap: 6px;
   cursor: pointer;
   z-index: 1100;
+  padding: 12px;
+  margin: -12px;
+  background: none;
+  border: none;
 }
 .hamburger span {
   display: block;
   width: 24px;
   height: 1px;
   background: var(--white);
-  transition: all 0.4s;
+  transition: transform 0.4s ease, opacity 0.4s ease, background var(--transition-slow);
+  will-change: transform, opacity;
 }
 header.scrolled .hamburger span { background: var(--brown); }
-.hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
-.hamburger.open span:nth-child(2) { opacity: 0; }
-.hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+.hamburger[aria-expanded="true"] span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+.hamburger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.hamburger[aria-expanded="true"] span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
 
+/* モバイルメニュー */
 .mobile-menu {
   display: none;
   position: fixed;
@@ -100,23 +170,30 @@ header.scrolled .hamburger span { background: var(--brown); }
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 48px;
+  gap: 40px;
   opacity: 0;
-  transition: opacity 0.4s;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
 }
-.mobile-menu.open { opacity: 1; }
+.mobile-menu[aria-hidden="false"] {
+  opacity: 1;
+  pointer-events: auto;
+}
 .mobile-menu a {
   font-family: 'Cormorant Garamond', serif;
   font-size: 2rem;
   font-weight: 300;
   color: var(--brown);
   letter-spacing: 6px;
+  padding: 8px 16px;
 }
 
-/* ======= HERO ======= */
+/* ====================================================
+   HERO
+==================================================== */
 #hero {
   position: relative;
-  height: 100vh;
+  height: 100svh; /* svh：モバイルアドレスバーを考慮 */
   min-height: 600px;
   display: flex;
   align-items: flex-end;
@@ -144,11 +221,10 @@ header.scrolled .hamburger span { background: var(--brown); }
 }
 .hero-deco {
   position: absolute;
-  right: 8%;
-  top: 50%;
+  right: 8%; top: 50%;
   transform: translateY(-50%);
-  width: 300px;
-  height: 300px;
+  width: min(300px, 40vw);
+  height: min(300px, 40vw);
   border: 1px solid rgba(255,255,255,0.15);
   border-radius: 50%;
   z-index: 2;
@@ -160,7 +236,6 @@ header.scrolled .hamburger span { background: var(--brown); }
   border: 1px solid rgba(255,255,255,0.08);
   border-radius: 50%;
 }
-
 .hero-content {
   position: relative;
   z-index: 10;
@@ -179,46 +254,38 @@ header.scrolled .hamburger span { background: var(--brown); }
 }
 .hero-title {
   font-family: 'Noto Serif JP', serif;
-  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-size: clamp(1.8rem, 4vw, 3.2rem);
   font-weight: 300;
   color: var(--white);
-  line-height: 1.6;
+  line-height: 1.7;
   letter-spacing: 6px;
   margin-bottom: 24px;
   opacity: 0;
   animation: fadeUp 1s 0.6s forwards;
 }
 .hero-sub {
-  font-size: 0.82rem;
+  font-size: clamp(0.78rem, 1.5vw, 0.88rem);
   color: rgba(255,255,255,0.65);
   letter-spacing: 2px;
-  line-height: 2;
+  line-height: 2.2;
   margin-bottom: 40px;
   opacity: 0;
   animation: fadeUp 1s 0.8s forwards;
 }
 .hero-btn {
-  display: inline-block;
-  border: 1px solid rgba(255,255,255,0.5);
-  color: var(--white);
-  padding: 14px 48px;
-  font-size: 0.75rem;
-  letter-spacing: 4px;
-  transition: all 0.4s;
   opacity: 0;
   animation: fadeUp 1s 1s forwards;
 }
-.hero-btn:hover {
-  background: rgba(255,255,255,0.1);
-  border-color: var(--white);
-}
 
-/* ======= SECTION BASE ======= */
+/* ====================================================
+   セクション共通
+==================================================== */
 .section-wrap { padding: 100px 0; }
 .container { max-width: 1080px; margin: 0 auto; padding: 0 48px; }
+
 .section-en {
   font-family: 'Cormorant Garamond', serif;
-  font-size: 2.8rem;
+  font-size: clamp(2rem, 4vw, 2.8rem);
   font-weight: 300;
   letter-spacing: 8px;
   color: var(--rose-light);
@@ -232,28 +299,86 @@ header.scrolled .hamburger span { background: var(--brown); }
   letter-spacing: 4px;
   color: var(--gray);
   display: block;
-  margin-bottom: 40px;
 }
 .divider {
-  width: 32px;
-  height: 1px;
+  width: 32px; height: 1px;
   background: var(--rose);
   margin: 16px 0 40px;
 }
 
-/* ======= NEWS ======= */
+/* ====================================================
+   ボタン共通
+==================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  letter-spacing: 4px;
+  min-height: 44px; /* タッチターゲット確保 */
+  padding: 12px 40px;
+  transition: background var(--transition-base), color var(--transition-base),
+              border-color var(--transition-base), transform 0.2s ease;
+  cursor: pointer;
+}
+.btn:hover  { transform: translateY(-2px); }
+.btn:active { transform: translateY(0); }
+
+.btn-rose {
+  background: var(--rose);
+  color: var(--white);
+  border: 1px solid var(--rose);
+}
+.btn-rose:hover { background: var(--rose-dark); border-color: var(--rose-dark); }
+
+.btn-outline-rose {
+  background: transparent;
+  color: var(--rose-dark);
+  border: 1px solid var(--rose);
+}
+.btn-outline-rose:hover { background: var(--rose); color: var(--white); }
+
+.btn-hero {
+  border: 1px solid rgba(255,255,255,0.5);
+  color: var(--white);
+  padding: 16px 52px;
+}
+.btn-hero:hover { background: rgba(255,255,255,0.12); border-color: var(--white); }
+
+.btn-cta-primary {
+  background: var(--rose);
+  color: var(--white);
+  border: 1px solid var(--rose);
+  padding: 16px 52px;
+}
+.btn-cta-primary:hover { background: var(--rose-dark); }
+
+.btn-cta-outline {
+  background: transparent;
+  color: var(--white);
+  border: 1px solid rgba(255,255,255,0.4);
+  padding: 16px 52px;
+}
+.btn-cta-outline:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.8); }
+
+/* ====================================================
+   NEWS
+==================================================== */
 #news { background: var(--beige); }
-.news-list { display: flex; flex-direction: column; gap: 0; }
+
+.news-list { display: flex; flex-direction: column; }
 .news-item {
   display: flex;
   align-items: baseline;
   gap: 32px;
   padding: 20px 0;
   border-bottom: 1px solid var(--rose-light);
-  transition: opacity 0.3s;
+  transition: opacity var(--transition-base);
+  color: inherit;
 }
 .news-item:first-child { border-top: 1px solid var(--rose-light); }
-.news-item:hover { opacity: 0.7; }
+.news-item:hover { opacity: 0.65; }
+
 .news-date {
   font-family: 'Cormorant Garamond', serif;
   font-size: 0.82rem;
@@ -261,11 +386,8 @@ header.scrolled .hamburger span { background: var(--brown); }
   letter-spacing: 2px;
   white-space: nowrap;
 }
-.news-title {
-  font-size: 0.875rem;
-  letter-spacing: 1px;
-  color: var(--brown);
-}
+.news-title { font-size: 0.875rem; letter-spacing: 1px; color: var(--brown); }
+
 .news-more {
   display: inline-block;
   margin-top: 32px;
@@ -274,12 +396,15 @@ header.scrolled .hamburger span { background: var(--brown); }
   color: var(--rose-dark);
   border-bottom: 1px solid var(--rose);
   padding-bottom: 4px;
-  transition: opacity 0.3s;
+  transition: opacity var(--transition-base);
 }
 .news-more:hover { opacity: 0.6; }
 
-/* ======= CONCEPT ======= */
+/* ====================================================
+   CONCEPT
+==================================================== */
 #concept { background: var(--white); }
+
 .concept-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -288,7 +413,7 @@ header.scrolled .hamburger span { background: var(--brown); }
 }
 .concept-img-wrap {
   position: relative;
-  aspect-ratio: 4/5;
+  aspect-ratio: 4 / 5;
   background: linear-gradient(135deg, var(--rose-light), var(--beige-dark));
   overflow: hidden;
 }
@@ -300,8 +425,7 @@ header.scrolled .hamburger span { background: var(--brown); }
   pointer-events: none;
 }
 .concept-img-placeholder {
-  width: 100%;
-  height: 100%;
+  width: 100%; height: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -319,19 +443,12 @@ header.scrolled .hamburger span { background: var(--brown); }
   color: var(--brown);
   margin-bottom: 32px;
 }
-.btn-rose {
-  display: inline-block;
-  background: var(--rose);
-  color: var(--white);
-  padding: 14px 40px;
-  font-size: 0.75rem;
-  letter-spacing: 4px;
-  transition: background 0.3s, transform 0.2s;
-}
-.btn-rose:hover { background: var(--rose-dark); transform: translateY(-2px); }
 
-/* ======= MENU ======= */
+/* ====================================================
+   MENU
+==================================================== */
 #menu { background: var(--beige); }
+
 .menu-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -342,9 +459,10 @@ header.scrolled .hamburger span { background: var(--brown); }
 .menu-card {
   background: var(--white);
   padding: 40px 36px;
-  transition: background 0.3s;
+  transition: background var(--transition-base);
 }
 .menu-card:hover { background: var(--beige); }
+
 .menu-category {
   font-family: 'Cormorant Garamond', serif;
   font-size: 0.72rem;
@@ -361,12 +479,7 @@ header.scrolled .hamburger span { background: var(--brown); }
   color: var(--brown);
   margin-bottom: 10px;
 }
-.menu-desc {
-  font-size: 0.78rem;
-  color: var(--gray);
-  line-height: 1.9;
-  margin-bottom: 20px;
-}
+.menu-desc { font-size: 0.78rem; color: var(--gray); line-height: 1.9; margin-bottom: 20px; }
 .menu-price {
   font-family: 'Cormorant Garamond', serif;
   font-size: 1.6rem;
@@ -374,14 +487,13 @@ header.scrolled .hamburger span { background: var(--brown); }
   color: var(--rose-dark);
   letter-spacing: 2px;
 }
-.menu-price small {
-  font-size: 0.75rem;
-  color: var(--gray);
-  margin-left: 4px;
-}
+.menu-price small { font-size: 0.75rem; color: var(--gray); margin-left: 4px; }
 
-/* ======= SALON ======= */
+/* ====================================================
+   SALON
+==================================================== */
 #salon { background: var(--white); }
+
 .salon-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -391,11 +503,12 @@ header.scrolled .hamburger span { background: var(--brown); }
 .salon-card {
   border: 1px solid var(--rose-light);
   overflow: hidden;
-  transition: box-shadow 0.3s;
+  transition: box-shadow var(--transition-base);
 }
 .salon-card:hover { box-shadow: 0 8px 32px rgba(196,160,160,0.2); }
+
 .salon-img {
-  aspect-ratio: 4/3;
+  aspect-ratio: 4 / 3;
   background: linear-gradient(135deg, var(--beige-dark), var(--rose-light));
   display: flex;
   align-items: center;
@@ -423,27 +536,11 @@ header.scrolled .hamburger span { background: var(--brown); }
   color: var(--brown);
   margin-bottom: 16px;
 }
-.salon-address {
-  font-size: 0.8rem;
-  color: var(--gray);
-  line-height: 2;
-  margin-bottom: 24px;
-}
-.btn-outline-rose {
-  display: inline-block;
-  border: 1px solid var(--rose);
-  color: var(--rose-dark);
-  padding: 10px 28px;
-  font-size: 0.72rem;
-  letter-spacing: 3px;
-  transition: all 0.3s;
-}
-.btn-outline-rose:hover {
-  background: var(--rose);
-  color: var(--white);
-}
+.salon-address { font-size: 0.8rem; color: var(--gray); line-height: 2; margin-bottom: 24px; font-style: normal; }
 
-/* ======= CTA ======= */
+/* ====================================================
+   CTA
+==================================================== */
 #cta {
   background: linear-gradient(135deg, #3d2b2b, #6b4a4a);
   padding: 100px 0;
@@ -458,6 +555,7 @@ header.scrolled .hamburger span { background: var(--brown); }
   opacity: 0.03;
   background-image: radial-gradient(circle at 1px 1px, white 1px, transparent 0);
   background-size: 32px 32px;
+  pointer-events: none;
 }
 .cta-en {
   font-family: 'Cormorant Garamond', serif;
@@ -469,46 +567,20 @@ header.scrolled .hamburger span { background: var(--brown); }
 }
 .cta-title {
   font-family: 'Noto Serif JP', serif;
-  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-size: clamp(1.3rem, 3vw, 2rem);
   font-weight: 300;
   color: var(--white);
   letter-spacing: 6px;
   line-height: 1.8;
   margin-bottom: 16px;
 }
-.cta-sub {
-  font-size: 0.82rem;
-  color: rgba(255,255,255,0.6);
-  letter-spacing: 2px;
-  margin-bottom: 48px;
-}
+.cta-sub { font-size: 0.82rem; color: rgba(255,255,255,0.6); letter-spacing: 2px; line-height: 2; margin-bottom: 48px; }
 .cta-btns { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
-.btn-cta-primary {
-  background: var(--rose);
-  color: var(--white);
-  padding: 16px 52px;
-  font-size: 0.78rem;
-  letter-spacing: 4px;
-  transition: all 0.3s;
-  display: inline-block;
-}
-.btn-cta-primary:hover { background: var(--rose-dark); transform: translateY(-2px); }
-.btn-cta-outline {
-  border: 1px solid rgba(255,255,255,0.4);
-  color: var(--white);
-  padding: 16px 52px;
-  font-size: 0.78rem;
-  letter-spacing: 4px;
-  transition: all 0.3s;
-  display: inline-block;
-}
-.btn-cta-outline:hover { background: rgba(255,255,255,0.1); }
 
-/* ======= FOOTER ======= */
-footer {
-  background: #2a1a1a;
-  padding: 60px 0 32px;
-}
+/* ====================================================
+   FOOTER
+==================================================== */
+footer { background: #2a1a1a; padding: 60px 0 32px; }
 .footer-inner {
   display: flex;
   justify-content: space-between;
@@ -526,83 +598,118 @@ footer {
   color: var(--white);
   margin-bottom: 10px;
 }
-.footer-desc {
-  font-size: 0.75rem;
-  color: rgba(255,255,255,0.35);
-  line-height: 2;
-  letter-spacing: 1px;
-}
-.footer-nav {
-  display: flex;
-  gap: 32px;
-  list-style: none;
-  flex-wrap: wrap;
-}
+.footer-desc { font-size: 0.75rem; color: rgba(255,255,255,0.35); line-height: 2; letter-spacing: 1px; }
+.footer-nav { display: flex; gap: 32px; list-style: none; flex-wrap: wrap; }
 .footer-nav a {
   font-size: 0.72rem;
   color: rgba(255,255,255,0.45);
   letter-spacing: 2px;
-  transition: color 0.3s;
+  transition: color var(--transition-base);
+  padding: 4px 0;
 }
 .footer-nav a:hover { color: var(--rose-light); }
-.copyright {
-  text-align: center;
-  font-size: 0.68rem;
-  color: rgba(255,255,255,0.2);
-  letter-spacing: 2px;
-}
+.copyright { text-align: center; font-size: 0.68rem; color: rgba(255,255,255,0.2); letter-spacing: 2px; }
 
-/* ======= SCROLL ANIMATION ======= */
+/* ====================================================
+   スクロールアニメーション
+==================================================== */
 .reveal {
   opacity: 0;
   transform: translateY(24px);
   transition: opacity 0.8s ease, transform 0.8s ease;
+  will-change: opacity, transform;
 }
-.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+  will-change: auto; /* 完了後に解放 */
+}
 .reveal-delay-1 { transition-delay: 0.15s; }
-.reveal-delay-2 { transition-delay: 0.3s; }
+.reveal-delay-2 { transition-delay: 0.30s; }
 .reveal-delay-3 { transition-delay: 0.45s; }
 
 @keyframes fadeUp {
   from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 
-/* ======= RESPONSIVE ======= */
+/* ====================================================
+   レスポンシブ — タブレット (≤900px)
+==================================================== */
 @media (max-width: 900px) {
-  .global-nav { display: none; }
-  .hamburger { display: flex; }
+  .global-nav  { display: none; }
+  .hamburger   { display: flex; }
   .mobile-menu { display: flex; }
-  header { padding: 0 24px; }
-  .hero-content { padding: 0 32px 60px; }
-  .concept-grid { grid-template-columns: 1fr; gap: 40px; }
-  .menu-grid { grid-template-columns: 1fr; }
-  .salon-grid { grid-template-columns: 1fr; }
-  .footer-inner { flex-direction: column; }
-  .container { padding: 0 24px; }
+
+  header          { padding: 0 24px; }
+  .hero-content   { padding: 0 32px 60px; }
+  .hero-deco      { display: none; }
+
+  .concept-grid   { grid-template-columns: 1fr; gap: 40px; }
+  .menu-grid      { grid-template-columns: 1fr; }
+  .salon-grid     { grid-template-columns: 1fr; }
+  .footer-inner   { flex-direction: column; }
+  .container      { padding: 0 24px; }
 }
+
+/* ====================================================
+   レスポンシブ — スマホ (≤600px)
+==================================================== */
 @media (max-width: 600px) {
-  .section-wrap { padding: 70px 0; }
-  .cta-btns { flex-direction: column; align-items: center; }
+  .section-wrap   { padding: 64px 0; }
+  .hero-content   { padding: 0 20px 48px; }
+
+  .news-item      { flex-direction: column; gap: 4px; }
+
+  .menu-card      { padding: 28px 24px; }
+  .salon-info     { padding: 24px; }
+
+  .cta-btns       { flex-direction: column; align-items: stretch; }
+  .cta-btns .btn  { text-align: center; width: 100%; }
+
+  .footer-nav     { gap: 16px; }
+}
+
+/* ====================================================
+   prefers-reduced-motion（アクセシビリティ）
+==================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  html    { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; }
 }
 </style>
 </head>
 <body>
 
-<!-- MOBILE MENU -->
-<div class="mobile-menu" id="mobileMenu">
-  <a href="#news" class="mobile-link">News</a>
+<!-- スキップリンク -->
+<a class="skip-link" href="#main-content">メインコンテンツへスキップ</a>
+
+<!-- モバイルメニュー -->
+<div
+  class="mobile-menu"
+  id="mobileMenu"
+  role="dialog"
+  aria-modal="true"
+  aria-label="ナビゲーションメニュー"
+  aria-hidden="true"
+>
+  <a href="#news"    class="mobile-link">News</a>
   <a href="#concept" class="mobile-link">Concept</a>
-  <a href="#menu" class="mobile-link">Menu</a>
-  <a href="#salon" class="mobile-link">Salon</a>
-  <a href="#cta" class="mobile-link">Reservation</a>
+  <a href="#menu"    class="mobile-link">Menu</a>
+  <a href="#salon"   class="mobile-link">Salon</a>
+  <a href="#cta"     class="mobile-link">Reservation</a>
 </div>
 
-<!-- HEADER -->
-<header id="header">
-  <div class="logo">Salon Lumière</div>
-  <nav>
-    <ul class="global-nav">
+<!-- ヘッダー -->
+<header id="header" role="banner">
+  <a href="/" class="logo" aria-label="Salon Lumière トップへ戻る">Salon Lumière</a>
+  <nav aria-label="グローバルナビゲーション">
+    <ul class="global-nav" role="list">
       <li><a href="#news">News</a></li>
       <li><a href="#concept">Concept</a></li>
       <li><a href="#menu">Menu</a></li>
@@ -610,234 +717,311 @@ footer {
       <li><a href="#cta">Reservation</a></li>
     </ul>
   </nav>
-  <div class="hamburger" id="hamburger">
-    <span></span><span></span><span></span>
-  </div>
+  <button
+    class="hamburger"
+    id="hamburger"
+    aria-controls="mobileMenu"
+    aria-expanded="false"
+    aria-label="メニューを開く"
+    type="button"
+  >
+    <span aria-hidden="true"></span>
+    <span aria-hidden="true"></span>
+    <span aria-hidden="true"></span>
+  </button>
 </header>
 
-<!-- HERO -->
-<section id="hero">
-  <div class="hero-bg"></div>
-  <div class="hero-overlay"></div>
-  <div class="hero-pattern"></div>
-  <div class="hero-deco"></div>
-  <div class="hero-content">
-    <p class="hero-en">PRIVATE BEAUTY SALON</p>
-    <h1 class="hero-title">
-      あなただけの時間を、<br>丁寧に。
-    </h1>
-    <p class="hero-sub">
-      完全予約制のプライベートサロン。<br>
-      一人ひとりに寄り添う、上質なケアをお届けします。
-    </p>
-    <a href="#cta" class="hero-btn">RESERVATION</a>
-  </div>
-</section>
+<!-- メインコンテンツ -->
+<main id="main-content">
 
-<!-- NEWS -->
-<section class="section-wrap" id="news">
-  <div class="container">
-    <div class="reveal">
-      <span class="section-en">News</span>
-      <span class="section-jp">お知らせ</span>
-      <div class="divider"></div>
-    </div>
-    <div class="news-list reveal">
-      <div class="news-item">
-        <span class="news-date">2024.12.01</span>
-        <span class="news-title">年末年始の営業時間についてのご案内</span>
-      </div>
-      <div class="news-item">
-        <span class="news-date">2024.11.15</span>
-        <span class="news-title">新メニュー「プレミアムヘッドスパ」をご用意いたしました</span>
-      </div>
-      <div class="news-item">
-        <span class="news-date">2024.10.01</span>
-        <span class="news-title">秋の特別キャンペーンを開始いたします</span>
-      </div>
-    </div>
-    <a href="#" class="news-more reveal">VIEW ALL NEWS →</a>
-  </div>
-</section>
-
-<!-- CONCEPT -->
-<section class="section-wrap" id="concept">
-  <div class="container">
-    <div class="concept-grid">
-      <div class="concept-img-wrap reveal">
-        <div class="concept-img-placeholder">SALON IMAGE</div>
-      </div>
-      <div class="reveal reveal-delay-1">
-        <span class="section-en">Concept</span>
-        <span class="section-jp">コンセプト</span>
-        <div class="divider"></div>
-        <p class="concept-text">
-          Salon Lumièreは、「光」を意味するフランス語を店名に掲げ、お客様一人ひとりの美しさを引き出すことを使命としています。<br><br>
-          完全予約制のプライベート空間で、丁寧なカウンセリングをもとにパーソナライズされた施術をご提供。ご自宅でのホームケアのご提案も大切にしており、日常から輝くお手伝いをいたします。<br><br>
-          慌ただしい日常から離れ、ゆったりとした癒しのひとときをお過ごしください。
-        </p>
-        <a href="#" class="btn-rose">ABOUT US</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- MENU -->
-<section class="section-wrap" id="menu">
-  <div class="container">
-    <div class="reveal">
-      <span class="section-en">Menu</span>
-      <span class="section-jp">メニュー・料金</span>
-      <div class="divider"></div>
-    </div>
-    <div class="menu-grid">
-      <div class="menu-card reveal reveal-delay-1">
-        <span class="menu-category">HAIR</span>
-        <h3 class="menu-name">カット＋カラー</h3>
-        <p class="menu-desc">お客様の骨格や髪質に合わせた似合わせカットと、ダメージを抑えた上質なカラーリング。</p>
-        <div class="menu-price">¥12,000 <small>税込〜</small></div>
-      </div>
-      <div class="menu-card reveal reveal-delay-2">
-        <span class="menu-category">HAIR</span>
-        <h3 class="menu-name">パーマ</h3>
-        <p class="menu-desc">高電解処理水を使用し、髪へのダメージを最小限に抑えた優しいパーマ施術。</p>
-        <div class="menu-price">¥14,000 <small>税込〜</small></div>
-      </div>
-      <div class="menu-card reveal reveal-delay-1">
-        <span class="menu-category">EYELASH</span>
-        <h3 class="menu-name">まつ毛エクステ</h3>
-        <p class="menu-desc">ディプロマ取得のアイリストが担当。自まつ毛に優しい丁寧な施術をお届けします。</p>
-        <div class="menu-price">¥8,000 <small>税込〜</small></div>
-      </div>
-      <div class="menu-card reveal reveal-delay-2">
-        <span class="menu-category">SPA</span>
-        <h3 class="menu-name">プレミアムヘッドスパ</h3>
-        <p class="menu-desc">頭皮環境を整え、髪本来の艶と潤いを引き出す至福のヘッドスパコース。</p>
-        <div class="menu-price">¥9,000 <small>税込〜</small></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- SALON -->
-<section class="section-wrap" id="salon">
-  <div class="container">
-    <div class="reveal">
-      <span class="section-en">Salon</span>
-      <span class="section-jp">サロン情報</span>
-      <div class="divider"></div>
-    </div>
-    <div class="salon-grid">
-      <div class="salon-card reveal reveal-delay-1">
-        <div class="salon-img">SALON PHOTO</div>
-        <div class="salon-info">
-          <span class="salon-label">MAIN SALON</span>
-          <div class="salon-name">Salon Lumière</div>
-          <p class="salon-address">
-            〒000-0000<br>
-            ○○県○○市○○町 X-X-X<br>
-            営業時間：10:00〜18:00（最終受付 17:00）<br>
-            定休日：毎週火曜日・水曜日<br>
-            【完全ご予約制】
-          </p>
-          <a href="#cta" class="btn-outline-rose">RESERVATION</a>
-        </div>
-      </div>
-      <div class="salon-card reveal reveal-delay-2">
-        <div class="salon-img">SALON PHOTO</div>
-        <div class="salon-info">
-          <span class="salon-label">PRIVATE NAIL SALON</span>
-          <div class="salon-name">Lumière Nail</div>
-          <p class="salon-address">
-            〒000-0000<br>
-            ○○県○○市○○町 X-X-X<br>
-            営業時間：10:00〜（応相談）<br>
-            【完全ご予約制・出張対応可】
-          </p>
-          <a href="#" class="btn-outline-rose">DETAIL</a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CTA -->
-<section id="cta">
-  <div class="container">
-    <div class="reveal">
-      <span class="cta-en">RESERVATION</span>
-      <h2 class="cta-title">ご予約・お問い合わせ</h2>
-      <p class="cta-sub">
-        当サロンは完全予約制です。<br>
-        お気軽にLINEまたはお電話にてご連絡ください。
+  <!-- HERO -->
+  <section id="hero" aria-label="メインビジュアル">
+    <div class="hero-bg"      aria-hidden="true"></div>
+    <div class="hero-overlay" aria-hidden="true"></div>
+    <div class="hero-pattern" aria-hidden="true"></div>
+    <div class="hero-deco"    aria-hidden="true"></div>
+    <div class="hero-content">
+      <p class="hero-en" aria-hidden="true">PRIVATE BEAUTY SALON</p>
+      <h1 class="hero-title">あなただけの時間を、<br>丁寧に。</h1>
+      <p class="hero-sub">
+        完全予約制のプライベートサロン。<br>
+        一人ひとりに寄り添う、上質なケアをお届けします。
       </p>
-      <div class="cta-btns">
-        <a href="#" class="btn-cta-primary">LINE でご予約</a>
-        <a href="#" class="btn-cta-outline">お問い合わせフォーム</a>
+      <a href="#cta" class="btn btn-hero">RESERVATION</a>
+    </div>
+  </section>
+
+  <!-- NEWS -->
+  <section class="section-wrap" id="news" aria-labelledby="news-heading">
+    <div class="container">
+      <div class="reveal">
+        <span class="section-en" aria-hidden="true">News</span>
+        <h2 class="section-jp" id="news-heading">お知らせ</h2>
+        <div class="divider" aria-hidden="true"></div>
+      </div>
+      <ul class="news-list reveal" role="list">
+        <li>
+          <a href="#" class="news-item">
+            <time class="news-date" datetime="2024-12-01">2024.12.01</time>
+            <span class="news-title">年末年始の営業時間についてのご案内</span>
+          </a>
+        </li>
+        <li>
+          <a href="#" class="news-item">
+            <time class="news-date" datetime="2024-11-15">2024.11.15</time>
+            <span class="news-title">新メニュー「プレミアムヘッドスパ」をご用意いたしました</span>
+          </a>
+        </li>
+        <li>
+          <a href="#" class="news-item">
+            <time class="news-date" datetime="2024-10-01">2024.10.01</time>
+            <span class="news-title">秋の特別キャンペーンを開始いたします</span>
+          </a>
+        </li>
+      </ul>
+      <a href="#" class="news-more reveal">VIEW ALL NEWS →</a>
+    </div>
+  </section>
+
+  <!-- CONCEPT -->
+  <section class="section-wrap" id="concept" aria-labelledby="concept-heading">
+    <div class="container">
+      <div class="concept-grid">
+        <div class="concept-img-wrap reveal" role="img" aria-label="サロンの内観イメージ">
+          <div class="concept-img-placeholder" aria-hidden="true">SALON IMAGE</div>
+        </div>
+        <div class="reveal reveal-delay-1">
+          <span class="section-en" aria-hidden="true">Concept</span>
+          <h2 class="section-jp" id="concept-heading">コンセプト</h2>
+          <div class="divider" aria-hidden="true"></div>
+          <p class="concept-text">
+            Salon Lumièreは、「光」を意味するフランス語を店名に掲げ、お客様一人ひとりの美しさを引き出すことを使命としています。<br><br>
+            完全予約制のプライベート空間で、丁寧なカウンセリングをもとにパーソナライズされた施術をご提供。ご自宅でのホームケアのご提案も大切にしており、日常から輝くお手伝いをいたします。<br><br>
+            慌ただしい日常から離れ、ゆったりとした癒しのひとときをお過ごしください。
+          </p>
+          <a href="#" class="btn btn-rose">ABOUT US</a>
+        </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
+
+  <!-- MENU -->
+  <section class="section-wrap" id="menu" aria-labelledby="menu-heading">
+    <div class="container">
+      <div class="reveal">
+        <span class="section-en" aria-hidden="true">Menu</span>
+        <h2 class="section-jp" id="menu-heading">メニュー・料金</h2>
+        <div class="divider" aria-hidden="true"></div>
+      </div>
+      <div class="menu-grid">
+        <article class="menu-card reveal reveal-delay-1">
+          <span class="menu-category">HAIR</span>
+          <h3 class="menu-name">カット＋カラー</h3>
+          <p class="menu-desc">お客様の骨格や髪質に合わせた似合わせカットと、ダメージを抑えた上質なカラーリング。</p>
+          <p class="menu-price">¥12,000<small>（税込〜）</small></p>
+        </article>
+        <article class="menu-card reveal reveal-delay-2">
+          <span class="menu-category">HAIR</span>
+          <h3 class="menu-name">パーマ</h3>
+          <p class="menu-desc">高電解処理水を使用し、髪へのダメージを最小限に抑えた優しいパーマ施術。</p>
+          <p class="menu-price">¥14,000<small>（税込〜）</small></p>
+        </article>
+        <article class="menu-card reveal reveal-delay-1">
+          <span class="menu-category">EYELASH</span>
+          <h3 class="menu-name">まつ毛エクステ</h3>
+          <p class="menu-desc">ディプロマ取得のアイリストが担当。自まつ毛に優しい丁寧な施術をお届けします。</p>
+          <p class="menu-price">¥8,000<small>（税込〜）</small></p>
+        </article>
+        <article class="menu-card reveal reveal-delay-2">
+          <span class="menu-category">SPA</span>
+          <h3 class="menu-name">プレミアムヘッドスパ</h3>
+          <p class="menu-desc">頭皮環境を整え、髪本来の艶と潤いを引き出す至福のヘッドスパコース。</p>
+          <p class="menu-price">¥9,000<small>（税込〜）</small></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SALON -->
+  <section class="section-wrap" id="salon" aria-labelledby="salon-heading">
+    <div class="container">
+      <div class="reveal">
+        <span class="section-en" aria-hidden="true">Salon</span>
+        <h2 class="section-jp" id="salon-heading">サロン情報</h2>
+        <div class="divider" aria-hidden="true"></div>
+      </div>
+      <div class="salon-grid">
+        <article class="salon-card reveal reveal-delay-1">
+          <div class="salon-img" role="img" aria-label="Salon Lumière 外観">SALON PHOTO</div>
+          <div class="salon-info">
+            <span class="salon-label">MAIN SALON</span>
+            <h3 class="salon-name">Salon Lumière</h3>
+            <address class="salon-address">
+              〒000-0000<br>
+              ○○県○○市○○町 X-X-X<br>
+              営業時間：10:00〜18:00（最終受付 17:00）<br>
+              定休日：毎週火曜日・水曜日<br>
+              【完全ご予約制】
+            </address>
+            <a href="#cta" class="btn btn-outline-rose">RESERVATION</a>
+          </div>
+        </article>
+        <article class="salon-card reveal reveal-delay-2">
+          <div class="salon-img" role="img" aria-label="Lumière Nail 外観">SALON PHOTO</div>
+          <div class="salon-info">
+            <span class="salon-label">PRIVATE NAIL SALON</span>
+            <h3 class="salon-name">Lumière Nail</h3>
+            <address class="salon-address">
+              〒000-0000<br>
+              ○○県○○市○○町 X-X-X<br>
+              営業時間：10:00〜（応相談）<br>
+              【完全ご予約制・出張対応可】
+            </address>
+            <a href="#" class="btn btn-outline-rose">DETAIL</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="cta" aria-labelledby="cta-heading">
+    <div class="container">
+      <div class="reveal">
+        <span class="cta-en" aria-hidden="true">RESERVATION</span>
+        <h2 class="cta-title" id="cta-heading">ご予約・お問い合わせ</h2>
+        <p class="cta-sub">
+          当サロンは完全予約制です。<br>
+          お気軽にLINEまたはお電話にてご連絡ください。
+        </p>
+        <div class="cta-btns">
+          <a href="#" class="btn btn-cta-primary">LINE でご予約</a>
+          <a href="#" class="btn btn-cta-outline">お問い合わせフォーム</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
 
 <!-- FOOTER -->
-<footer>
+<footer role="contentinfo">
   <div class="container">
     <div class="footer-inner">
       <div>
-        <div class="footer-logo">Salon Lumière</div>
+        <p class="footer-logo">Salon Lumière</p>
         <p class="footer-desc">完全予約制プライベートサロン<br>一人ひとりに寄り添う上質なケア</p>
       </div>
-      <ul class="footer-nav">
-        <li><a href="#news">News</a></li>
-        <li><a href="#concept">Concept</a></li>
-        <li><a href="#menu">Menu</a></li>
-        <li><a href="#salon">Salon</a></li>
-        <li><a href="#cta">Reservation</a></li>
-        <li><a href="#">Privacy Policy</a></li>
-      </ul>
+      <nav aria-label="フッターナビゲーション">
+        <ul class="footer-nav" role="list">
+          <li><a href="#news">News</a></li>
+          <li><a href="#concept">Concept</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#salon">Salon</a></li>
+          <li><a href="#cta">Reservation</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </nav>
     </div>
-    <p class="copyright">© 2024 Salon Lumière All Rights Reserved. ※このサイトはポートフォリオ用のサンプルサイトです。</p>
+    <p class="copyright">
+      <small>© 2024 Salon Lumière All Rights Reserved. ※このサイトはポートフォリオ用のサンプルサイトです。</small>
+    </p>
   </div>
 </footer>
 
 <script>
-document.addEventListener('DOMContentLoaded', function () {
+(function () {
+  'use strict';
 
-  // 固定ヘッダー
-  const header = document.getElementById('header');
-  window.addEventListener('scroll', function () {
-    header.classList.toggle('scrolled', window.scrollY > 60);
-  });
-
-  // ハンバーガー
-  const hamburger = document.getElementById('hamburger');
+  const header     = document.getElementById('header');
+  const hamburger  = document.getElementById('hamburger');
   const mobileMenu = document.getElementById('mobileMenu');
+
+  /* 固定ヘッダー：rAF + passive でスクロール性能向上 */
+  let ticking = false;
+  window.addEventListener('scroll', function () {
+    if (!ticking) {
+      requestAnimationFrame(function () {
+        header.classList.toggle('scrolled', window.scrollY > 60);
+        ticking = false;
+      });
+      ticking = true;
+    }
+  }, { passive: true });
+
+  /* ハンバーガーメニュー */
+  function openMenu() {
+    mobileMenu.setAttribute('aria-hidden', 'false');
+    mobileMenu.style.display = 'flex';
+    hamburger.setAttribute('aria-expanded', 'true');
+    hamburger.setAttribute('aria-label', 'メニューを閉じる');
+    hamburger.classList.add('open');
+    const firstLink = mobileMenu.querySelector('a');
+    if (firstLink) firstLink.focus();
+  }
+
+  function closeMenu() {
+    mobileMenu.setAttribute('aria-hidden', 'true');
+    mobileMenu.style.display = 'none';
+    hamburger.setAttribute('aria-expanded', 'false');
+    hamburger.setAttribute('aria-label', 'メニューを開く');
+    hamburger.classList.remove('open');
+  }
+
   hamburger.addEventListener('click', function () {
-    hamburger.classList.toggle('open');
-    mobileMenu.classList.toggle('open');
-    mobileMenu.style.display = mobileMenu.classList.contains('open') ? 'flex' : 'none';
-  });
-  document.querySelectorAll('.mobile-link').forEach(function (link) {
-    link.addEventListener('click', function () {
-      hamburger.classList.remove('open');
-      mobileMenu.classList.remove('open');
-      mobileMenu.style.display = 'none';
-    });
+    hamburger.getAttribute('aria-expanded') === 'true' ? closeMenu() : openMenu();
   });
 
-  // スクロールアニメーション
+  mobileMenu.querySelectorAll('.mobile-link').forEach(function (link) {
+    link.addEventListener('click', closeMenu);
+  });
+
+  /* Escキーでメニューを閉じる */
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && hamburger.getAttribute('aria-expanded') === 'true') {
+      closeMenu();
+      hamburger.focus();
+    }
+  });
+
+  /* スクロールアニメーション */
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const reveals = document.querySelectorAll('.reveal');
-  const observer = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.1 });
-  reveals.forEach(function (el) { observer.observe(el); });
 
-});
+  if (prefersReducedMotion) {
+    reveals.forEach(function (el) { el.classList.add('visible'); });
+  } else {
+    const observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+    reveals.forEach(function (el) { observer.observe(el); });
+  }
+
+}());
 </script>
+
+<!-- 構造化データ（JSON-LD）SEO強化 -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BeautySalon",
+  "name": "Salon Lumière",
+  "description": "完全予約制のプライベート美容サロン。ヘアカット・カラー・まつ毛エクステ・ヘッドスパなど、一人ひとりに寄り添う上質なケアをご提供します。",
+  "url": "https://tdc-k.github.io/salon-lumiere/",
+  "address": {
+    "@type": "PostalAddress",
+    "addressCountry": "JP"
+  },
+  "openingHours": "Tu-Su 10:00-18:00",
+  "priceRange": "¥¥"
+}
+</script>
+
 </body>
 </html>
